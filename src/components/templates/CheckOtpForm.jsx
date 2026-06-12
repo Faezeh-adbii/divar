@@ -1,10 +1,19 @@
 import React from "react";
+import { checkOTP } from "../../services/auth";
 
 function CheckOtpForm({ code, setCode, mobile, setStep }) {
-
-  const submitHandler = (event) => {
+  const submitHandler = async (event) => {
     event.preventDefault();
-    console.log({ code, mobile });
+
+    if (code.length !== 5) return;
+    const { error, res } = await checkOTP(mobile, code);
+
+    console.log({ error, res });
+
+    if (res) {
+      console.log(res);
+    }
+    if (error) console.log(error.res.data.message);
   };
 
   return (
