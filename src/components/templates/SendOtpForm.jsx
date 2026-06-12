@@ -1,9 +1,20 @@
 import React from "react";
+import { sendOtp } from "../../services/auth";
 
 function SendOtpForm({ mobile, setMobile, setStep }) {
-  const submitHandler = (e) => {
+
+  
+  const submitHandler = async (e) => {
     event.preventDefault();
-    console.log(e);
+
+    if (mobile.length !== 11) return;
+
+    const { res, error } = await sendOtp(mobile);
+
+    if (res) setStep(2);
+    if (error) console.log(error.res.data.message);
+
+    console.log({ res, error });
   };
 
   return (
