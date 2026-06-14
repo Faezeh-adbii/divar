@@ -1,5 +1,6 @@
 import React from "react";
 import { checkOTP } from "../../services/auth";
+import { setCookie } from "../../utils/cookie";
 
 function CheckOtpForm({ code, setCode, mobile, setStep }) {
   const submitHandler = async (event) => {
@@ -11,7 +12,7 @@ function CheckOtpForm({ code, setCode, mobile, setStep }) {
     console.log({ error, res });
 
     if (res) {
-      console.log(res);
+      setCookie(res.data);
     }
     if (error) console.log(error.res.data.message);
   };
