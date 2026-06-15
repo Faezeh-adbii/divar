@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import SendOtpForm from "../components/templates/sendotpForm";
-import CheckOtpForm from "../components/templates/CheckotpForm";
+import SendOtpForm from "components/templates/sendotpForm";
+import CheckOtpForm from "components/templates/CheckotpForm";
 
 function AuthPage() {
   const [step, setStep] = useState(1);
