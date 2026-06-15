@@ -1,12 +1,17 @@
+import { Route, Routes } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+
 import AuthPage from "pages/AuthPage";
 import HomePage from "pages/HomePage";
 import DashboardPage from "pages/DashboardPage";
 import AdminPage from "pages/AdminPage";
 import PageNotFound from "pages/404";
-
-import { Route, Routes } from "react-router-dom";
+import { getProfile } from "services/user";
 
 function Router() {
+  const { data, isloading , error } = useQuery(["profile"], getProfile);
+  console.log({ data, isloading , error  });
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
