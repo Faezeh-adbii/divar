@@ -1,8 +1,14 @@
+import { useQuery } from "@tanstack/react-query";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { checkOTP } from "services/auth";
+import { getProfile } from "src/services/user";
 import { setCookie } from "src/utils/cookie";
 
 function CheckOtpForm({ code, setCode, mobile, setStep }) {
+  const navigate = useNavigate();
+  const { refetch } = useQuery(["profile"], getProfile);
+
   const submitHandler = async (event) => {
     event.preventDefault();
 
@@ -13,6 +19,8 @@ function CheckOtpForm({ code, setCode, mobile, setStep }) {
 
     if (res) {
       setCookie(res.data);
+      navigate("/");
+      refetch();
     }
     if (error) console.log(error.res.data.message);
   };
