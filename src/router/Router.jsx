@@ -7,11 +7,12 @@ import DashboardPage from "pages/DashboardPage";
 import AdminPage from "pages/AdminPage";
 import PageNotFound from "pages/404";
 import { getProfile } from "services/user";
+import Loader from "src/components/templates/modules/Loader";
 
 function Router() {
   const { data, isLoading, error } = useQuery(["profile"], getProfile);
 
-  if(isLoading) return <h4>loading...</h4>
+  if (isLoading) return <Loader />;
   console.log({ data, isLoading, error });
 
   return (
