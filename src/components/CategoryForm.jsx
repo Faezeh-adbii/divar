@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import styles from "./CategoryForm.module.css";
 function CategoryForm() {
   const [form, setForm] = useState({
     name: "",
@@ -14,12 +14,16 @@ function CategoryForm() {
   const submitHandler = (event) => {
     event.preventDefault();
     console.log(form);
-    
   };
 
   return (
-    <form onChange={changeHandler} onSubmit={submitHandler}>
+    <form
+      onChange={changeHandler}
+      onSubmit={submitHandler}
+      className={styles.form}
+    >
       <h3>دسته بندی جدید</h3>
+      {/* <p></p> */}
       <label htmlFor="name">اسم دسته بندی</label>
       <input type="text" name="name" id="name" />
       <label htmlFor="slug">اسلاگ</label>
