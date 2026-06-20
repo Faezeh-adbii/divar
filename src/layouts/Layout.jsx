@@ -1,13 +1,13 @@
-import React, { Children } from "react";
+import React, { children } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import styles from "./layout.module.css"
 
-function Layout({ Children   }) {
+function Layout({ children   }) {
   return (
     <>
       <Header />
-      <div className={styles.main}> {Children} </div>
+      <div className={styles.main}> {children} </div>
       <Footer />
     </>
   );

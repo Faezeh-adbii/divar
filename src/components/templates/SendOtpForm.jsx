@@ -5,7 +5,7 @@ import styles from "./SendOtpForm.module.css"
 function SendOtpForm({ mobile, setMobile, setStep }) {
 
   
-  const submitHandler = async (e) => {
+  const submitHandler = async (event) => {
     event.preventDefault();
 
     if (mobile.length !== 11) return;
