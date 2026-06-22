@@ -1,8 +1,10 @@
+import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { getCategory } from "../../services/admin";
-import styles from "./addPost.module.css"
+import styles from "./addPost.module.css";
+import { getCookie } from "src/utils/cookie";
 
 function AddPost() {
   const { data } = useQuery(["get-categories"], getCategory);
@@ -27,7 +29,21 @@ function AddPost() {
 
   const addHandler = (e) => {
     e.preventDefault();
-    console.log(form);
+
+    const formData = new FormData();
+    for (let i in form) {
+      formData.append(i, form[i]);
+    }
+    const token = getCookie("accessToken");
+    axios
+      .post(`${import.meta.env.VITE_BASE_URL}post/create`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          Authorization: `bearer ${token}`,
+        },
+      })
+      .then((res) => console.log(res))
+      .catch((error) => console.log(error));
   };
 
   return (
@@ -40,7 +56,7 @@ function AddPost() {
       <textarea name="content" id="content" />
 
       <label htmlFor="amount">قیمت</label>
-      <input type="text" name="amount" id="amount" />
+      <input type="number" name="amount" id="amount" />
 
       <label htmlFor="city">شهر</label>
       <input type="text" name="city" id="city" />
