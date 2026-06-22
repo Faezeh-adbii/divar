@@ -1,19 +1,40 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { getCategory } from "../../services/admin";
+import { useState } from "react";
 
 function AddPost() {
   const { data } = useQuery(["get-categories"], getCategory);
-  console.log({ data });
+
+  const [form, setForm] = useState({
+    title: "",
+    content: "",
+    category: "",
+    amount: null,
+    images: null,
+    city: "",
+  });
+
+  const changeHandler = (e) => {
+    const name=e.target.name;
+    if(name !=="images"){
+        setForm({...form , [name]:e.target.value})
+
+    } else{
+        setForm({...form , [name]:e.target.files[0]})        
+
+
+    }
+
+};
 
   const addHandler = (e) => {
     e.preventDefault();
-    console.log("sent");
-    
+    console.log(form);
   };
 
   return (
-    <form>
+    <form onChange={changeHandler}>
       <h3> افزودن آگهی</h3>
       <label htmlFor="title">عنوان</label>
       <input type="text" name="title" id="title" />
