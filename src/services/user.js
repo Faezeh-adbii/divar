@@ -16,5 +16,5 @@ const getProfile = async() => {
         throw error;
     }
 };
-
-export { getProfile };
+const getPosts = () => api.get("post/my");
+export { getProfile, getPosts };
