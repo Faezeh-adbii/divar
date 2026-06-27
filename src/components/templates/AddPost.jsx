@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 import { getCategory } from "../../services/admin";
 import styles from "./addPost.module.css";
@@ -42,8 +43,9 @@ function AddPost() {
           Authorization: `bearer ${token}`,
         },
       })
-      .then((res) => console.log(res))
-      .catch((error) => console.log(error));
+      .then((res) => toast.success(res.data.message)
+ )
+      .catch((error) => toast.error("مشکلی پیش آمده است"));
   };
 
   return (
@@ -74,6 +76,7 @@ function AddPost() {
       <input type="file" name="images" id="images" />
 
       <button onClick={addHandler}>ایجاد</button>
+
     </form>
   );
 }
