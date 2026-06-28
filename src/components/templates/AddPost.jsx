@@ -14,7 +14,7 @@ function AddPost() {
     title: "",
     content: "",
     category: "",
-    amount: null,
+    amount: "",
     images: null,
     city: "",
   });
@@ -52,7 +52,7 @@ function AddPost() {
     <form onChange={changeHandler} className={styles.form}>
       <h3> افزودن آگهی</h3>
       <label htmlFor="title">عنوان</label>
-      <input type="text" name="title" id="title" />
+      <input type="text" name="title" id="title"  />
 
       <label htmlFor="content">توضیحات</label>
       <textarea name="content" id="content" />
