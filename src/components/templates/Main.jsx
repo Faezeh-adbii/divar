@@ -1,25 +1,26 @@
-import React from 'react'
-import {sp} from "utils/numbers"
+import React from "react";
+import { sp } from "utils/numbers";
+import styles from "./Main.module.css";
 
-function Main({posts}) {
-  console.log({posts});
-  
+function Main({ posts }) {
+  console.log({ posts });
+
   return (
-    <div>
-      {posts.data.posts.map(post =>
+    <div className={styles.container}>
+      {posts.data.posts.map((post) => (
         <div key={post._id}>
-          <div>
+          <div className={styles.card}>
             <p> {post.options.title} </p>
-            <div>
+            <div className={styles.info}>
               <p>{sp(post.amount)} تومان</p>
               <span> {post.options.city} </span>
             </div>
           </div>
-              <img src={`${import.meta.env.VITE_BASE_URL} ${post.images[0]}`} />
+          <img src={`${import.meta.env.VITE_BASE_URL} ${post.images[0]}`} />
         </div>
-      )}
+      ))}
     </div>
-  )
+  );
 }
 
-export default Main
+export default Main;
