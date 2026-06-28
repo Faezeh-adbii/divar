@@ -2,13 +2,14 @@ import React from "react";
 import { getCategory } from "../../services/admin";
 
 import { useQuery } from "@tanstack/react-query";
+import styles from "./SideBar.module.css"
 
 function SideBar() {
   const { data } = useQuery(["get-categories"], getCategory);
-  console.log(data);
+
 
   return (
-    <div>
+    <div className={styles.sidebar}>
       <h4>دسته ها</h4>
       <ul>
         {data?.data.map((category) => (
